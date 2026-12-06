@@ -6,6 +6,8 @@ import BlogPage from './components/Home/blog/BlogPage'
 
 import DocsLayout from './components/Docs/DocsLayout'
 import DocsPage from './components/Docs/DocsPage'
+import EntranceOverlay from './components/Home/overlay/EntranceOverlay'
+
 
 function AppContent() {
   const location = useLocation()
@@ -16,6 +18,8 @@ function AppContent() {
 
   return (
     <div className="site-background min-h-screen text-text">
+      <EntranceOverlay />
+
       {!isDocsPage && <Navbar />}
 
       <Routes>

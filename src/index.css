@@ -48,12 +48,12 @@ html {
   --color-border: #1E293B;
   --color-border-subtle: rgba(255, 255, 255, 0.07);
 
-  --text-hero: 52px;
-  --text-section: 38px;
-  --text-subheading: 22px;
-  --text-body: 16px;
-  --text-small: 14px;
-  --text-label: 12px;
+--text-hero: 54px;
+--text-section: 42px;
+--text-subheading: 22px;
+--text-body: 16px;
+--text-small: 14px;
+--text-label: 12px;
 }
 
 /* Polished engineering atmosphere */

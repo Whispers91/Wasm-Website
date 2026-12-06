@@ -1,5 +1,11 @@
+import { useState } from 'react'
 
-import { ShieldAlert, GitBranch, EyeOff, ArrowRight } from 'lucide-react'
+import {
+  ShieldAlert,
+  GitBranch,
+  EyeOff,
+  ArrowRight,
+} from 'lucide-react'
 
 const problems = [
   {
@@ -15,6 +21,8 @@ const problems = [
         { type: 'add', text: '+ some-dependency = "0.4.2" # may introduce wasi:http' },
       ],
     },
+    detail:
+      'A dependency update can introduce new declared host interfaces without an obvious change to the component’s intended functionality. Ledger compares releases to make these capability changes visible.',
   },
   {
     icon: EyeOff,
@@ -29,6 +37,8 @@ const problems = [
         { type: 'subtle', text: '# No visibility into changed imports' },
       ],
     },
+    detail:
+      'A binary comparison can reveal that a compiled component changed, but it does not explain which host interfaces were added or removed. Ledger extracts declared imports to provide a capability-level view of those changes.',
   },
   {
     icon: ShieldAlert,
@@ -43,10 +53,17 @@ const problems = [
         { type: 'subtle', text: 'status: blocked by policy' },
       ],
     },
+    detail:
+      'Ledger evaluates newly declared capabilities against security policy. An unapproved import remains subject to enforcement even when supplementary reachability analysis does not identify a path that uses it.',
   },
 ]
 
 export default function Problem() {
+  const [activeProblem, setActiveProblem] = useState(0)
+
+  const selectedProblem =
+    activeProblem !== null ? problems[activeProblem] : null
+
   return (
     <section
       id="problem"
@@ -58,13 +75,13 @@ export default function Problem() {
         {/* Section heading */}
         <div className="max-w-2xl">
           <h2 className="text-3xl font-extrabold tracking-tight text-text sm:text-4xl lg:text-section">
-            Dependencies change.{" "}
+            Dependencies change.{' '}
             <span className="text-text-muted">
               But do their capabilities?
             </span>
           </h2>
 
-          <p className="mt-4 text-base leading-relaxed text-text-muted">
+          <p className="mt-4 text-body leading-relaxed text-text-muted">
             WebAssembly components rely on declared host capabilities to
             interact with their environment. Dependency updates can introduce
             new imports and permissions without making those changes obvious
@@ -74,27 +91,58 @@ export default function Problem() {
 
         {/* Problem cards */}
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {problems.map((problem) => {
+          {problems.map((problem, index) => {
             const Icon = problem.icon
+            const isActive = activeProblem === index
 
             return (
-              <div
+              <button
                 key={problem.title}
-                className="group flex flex-col justify-between rounded-xl border border-hairline bg-surface/60 p-6 transition-colors duration-200 hover:border-primary/30 hover:bg-surface"
+                type="button"
+                onClick={() =>
+                  setActiveProblem(isActive ? null : index)
+                }
+                aria-pressed={isActive}
+                className={`group flex min-h-[330px] flex-col justify-between rounded-xl border p-6 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light ${
+                  isActive
+                    ? 'border-primary/50 bg-primary/[0.06]'
+                    : 'border-hairline bg-surface/60 hover:border-primary/30 hover:bg-surface'
+                }`}
               >
                 <div>
-                  <h3 className="mt-5 text-lg font-bold text-text">
+                  <div className="flex items-center justify-between">
+                    <Icon
+                      size={20}
+                      className={`transition-colors duration-200 ${
+                        isActive
+                          ? 'text-primary-light'
+                          : 'text-text-subtle group-hover:text-primary-light'
+                      }`}
+                    />
+
+                    <span
+                      className={`font-mono-code text-label transition-colors ${
+                        isActive
+                          ? 'text-primary-light'
+                          : 'text-text-subtle'
+                      }`}
+                    >
+                      0{index + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 text-body font-bold text-text">
                     {problem.title}
                   </h3>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-text-muted">
+                  <p className="mt-2.5 text-small leading-relaxed text-text-muted">
                     {problem.description}
                   </p>
                 </div>
 
                 {/* Code preview */}
-                <div className="mt-6 overflow-hidden rounded-lg border border-hairline bg-card/70 p-3 font-mono-code text-[11px]">
-                  <div className="mb-2 flex items-center justify-between border-b border-hairline p-2.5 rounded-2xl text-[10px] text-text-subtle">
+                <div className="mt-6 w-full overflow-hidden rounded-lg border border-hairline bg-card/70 p-3 font-mono-code text-[11px] transition-colors duration-200 group-hover:border-primary/20">
+                  <div className="mb-2 flex items-center justify-between rounded-2xl border-b border-hairline p-2.5 text-label text-text-subtle">
                     <span>{problem.codeSnippet.file}</span>
                     <span className="h-1.5 w-1.5 rounded-full bg-slate-600" />
                   </div>
@@ -120,9 +168,59 @@ export default function Problem() {
                     ))}
                   </div>
                 </div>
-              </div>
+
+                {/* Explore indicator */}
+                <div
+                  className={`mt-5 flex items-center gap-2 text-label font-semibold transition-colors ${
+                    isActive
+                      ? 'text-primary-light'
+                      : 'text-text-subtle group-hover:text-primary-light'
+                  }`}
+                >
+                  <span>
+                    {isActive ? 'Selected' : 'Explore issue'}
+                  </span>
+
+                  <ArrowRight
+                    size={14}
+                    className={`transition-transform duration-200 ${
+                      isActive
+                        ? 'translate-x-1'
+                        : 'group-hover:translate-x-1'
+                    }`}
+                  />
+                </div>
+              </button>
             )
           })}
+        </div>
+
+        {/* Fixed detail panel */}
+        <div
+          className={`mt-6 min-h-[116px] overflow-hidden rounded-xl border transition-all duration-200 ${
+            selectedProblem
+              ? 'border-primary/20 bg-primary/[0.04] opacity-100'
+              : 'border-transparent bg-transparent opacity-0'
+          }`}
+          aria-live="polite"
+        >
+          {selectedProblem && (
+            <div className="flex h-full items-start gap-4 p-5 sm:items-center">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary-light">
+                <selectedProblem.icon size={16} />
+              </div>
+
+              <div>
+                <span className="font-mono-code text-label font-semibold uppercase tracking-wider text-primary-light">
+                  Why this matters
+                </span>
+
+                <p className="mt-1 text-body leading-relaxed text-text-muted">
+                  {selectedProblem.detail}
+                </p>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* The missing piece */}
@@ -131,7 +229,7 @@ export default function Problem() {
             <ArrowRight size={16} />
           </div>
 
-          <p className="text-sm leading-relaxed text-text-muted">
+          <p className="text-body leading-relaxed text-text-muted">
             <span className="font-semibold text-text">
               The missing piece:
             </span>{' '}

@@ -1,6 +1,7 @@
 import { Link as RouterLink } from 'react-router-dom';
 import { Link as ScrollLink } from 'react-scroll';
-import { Shield, ExternalLink } from 'lucide-react';
+import { Shield } from 'lucide-react';
+import { RxGithubLogo } from 'react-icons/rx'
 
 export default function Footer() {
   return (
@@ -13,17 +14,17 @@ export default function Footer() {
               <div className="flex h-7 w-7 items-center justify-center rounded-md border border-primary/30 bg-primary/10">
                 <Shield size={14} className="text-primary-light" />
               </div>
-              <span className="font-mono-code text-sm font-bold tracking-wider text-text">
+              <span className="font-mono-code text-base font-bold tracking-wider text-text">
                 LEDGER
               </span>
             </div>
-            <p className="mt-2 text-xs text-text-muted">
+            <p className="mt-2 text-sm text-text-muted">
               Deterministic capability diffing and policy enforcement for WebAssembly components.
             </p>
           </div>
 
           {/* Quick Navigation Links */}
-          <div className="flex flex-wrap items-center gap-6 text-xs text-text-muted">
+          <div className="flex flex-wrap items-center gap-6 text-sm text-text-muted">
             <ScrollLink
               to="hero"
               smooth={true}
@@ -69,14 +70,13 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="flex items-center gap-1 transition-colors hover:text-text"
             >
-              <span>GitHub</span>
-              <ExternalLink size={11} />
+              <RxGithubLogo size={22} />
             </a>
           </div>
         </div>
 
         {/* Bottom Metadata */}
-        <div className="mt-6 flex flex-col justify-between gap-4 border-t border-hairline p-4 rounded-2xl text-[11px] text-text-subtle sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col justify-between gap-4 border-t border-hairline p-4 rounded-2xl text-xs text-text-subtle sm:flex-row sm:items-center">
           <div>
             Built for the WebAssembly Component Model &bull; WASI Preview 2
           </div>
@@ -88,3 +88,4 @@ export default function Footer() {
     </footer>
   );
 }
+

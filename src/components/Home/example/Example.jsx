@@ -1,4 +1,3 @@
-
 import {
   ShieldAlert,
   CheckCircle2,
@@ -55,7 +54,7 @@ export default function Example() {
             <span className="text-primary-light">An unexpected change.</span>
           </h2>
 
-          <p className="mt-4 text-base leading-relaxed text-text-muted">
+          <p className="mt-4 text-lg leading-relaxed text-text-muted">
             A developer updates a Markdown rendering dependency. The new
             component release declares additional host imports, including
             network interfaces that were not part of the approved baseline.
@@ -76,13 +75,13 @@ export default function Example() {
                   <h3 className="font-mono-code text-base font-bold text-text">
                     md-render.wasm
                   </h3>
-                  <span className="font-mono-code text-[11px] text-text-subtle">
+                  <span className="font-mono-code text-xs text-text-subtle">
                     wasm32-wasip2
                   </span>
                 </div>
               </div>
 
-              <p className="mt-5 text-sm leading-relaxed text-text-muted">
+              <p className="mt-5 text-base leading-relaxed text-text-muted">
                 A utility component that converts Markdown into HTML.
                 Its expected functionality does not require outbound
                 network access.
@@ -92,7 +91,7 @@ export default function Example() {
               <div className="mt-7 space-y-3">
                 <div className="flex items-center justify-between rounded-lg border border-hairline bg-card/60 p-3.5">
                   <div>
-                    <span className="font-mono-code text-[10px] uppercase text-text-subtle">
+                    <span className="font-mono-code text-xs uppercase text-text-subtle">
                       Approved baseline
                     </span>
                     <p className="mt-0.5 font-mono-code text-sm font-semibold text-text">
@@ -108,7 +107,7 @@ export default function Example() {
 
                 <div className="flex items-center justify-between rounded-lg border border-red-500/30 bg-red-500/[0.04] p-3.5">
                   <div>
-                    <span className="font-mono-code text-[10px] uppercase text-red-400/80">
+                    <span className="font-mono-code text-xs uppercase text-red-400/80">
                       Candidate release
                     </span>
                     <p className="mt-0.5 font-mono-code text-sm font-semibold text-text">
@@ -128,14 +127,14 @@ export default function Example() {
             <div className="mt-8 border-t border-hairline p-3 rounded-2xl">
               <div className="flex items-center gap-1 text-text-muted">
                 <FileDiff size={15} />
-                <span className="text-xs font-semibold">
+                <span className="text-sm font-semibold">
                   Release comparison
                 </span>
               </div>
 
               <div className="mt-3 rounded-lg border border-hairline bg-card/40 p-3.5">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono-code text-xs text-text-muted">
+                  <span className="font-mono-code text-sm text-text-muted">
                     New imports
                   </span>
                   <span className="font-mono-code text-sm font-semibold text-text">
@@ -144,7 +143,7 @@ export default function Example() {
                 </div>
 
                 <div className="mt-2 flex items-center justify-between gap-3">
-                  <span className="font-mono-code text-xs text-text-muted">
+                  <span className="font-mono-code text-sm text-text-muted">
                     Policy violations
                   </span>
                   <span className="font-mono-code text-sm font-semibold text-red-400">
@@ -161,22 +160,22 @@ export default function Example() {
             <div className="flex items-center justify-between border-b border-hairline bg-card/60 px-4 py-3">
               <div className="flex items-center gap-2.5">
                 <Terminal size={14} className="text-text-muted" />
-                <span className="font-mono-code text-xs text-text-muted">
+                <span className="font-mono-code text-sm text-text-muted">
                   ledger diff
                 </span>
               </div>
 
-              <span className="font-mono-code text-[11px] text-text-subtle">
+              <span className="font-mono-code text-xs text-text-subtle">
                 md-render.wasm
               </span>
             </div>
 
             <div className="p-5">
               <div>
-                <h4 className="text-sm font-semibold text-text">
+                <h4 className="text-base font-semibold text-text">
                   Declared import changes
                 </h4>
-                <p className="mt-1 text-xs text-text-subtle">
+                <p className="mt-1 text-sm text-text-subtle">
                   Candidate release compared against v0.4.1
                 </p>
               </div>
@@ -211,41 +210,41 @@ export default function Example() {
                               +
                             </span>
 
-                            <span className="break-all font-mono-code text-[11px] font-semibold leading-relaxed text-text sm:text-xs">
+                            <span className="break-all font-mono-code text-xs font-semibold leading-relaxed text-text sm:text-sm">
                               {item.name}
                             </span>
                           </div>
 
                           <div className="mt-2 flex flex-wrap items-center gap-2">
-                            <span className="rounded border border-border-subtle bg-surface px-1.5 py-0.5 text-[10px] text-text-subtle">
+                            <span className="rounded border border-border-subtle bg-surface px-1.5 py-0.5 text-xs text-text-subtle">
                               {item.category}
                             </span>
 
                             {item.reachability && (
-                              <span className="inline-flex items-center gap-1 rounded bg-card px-1.5 py-0.5 text-[10px] text-text-muted">
+                              <span className="inline-flex items-center gap-1 rounded bg-card px-1.5 py-0.5 text-xs text-text-muted">
                                 <Eye size={10} />
                                 {item.reachability}
                               </span>
                             )}
                           </div>
 
-                          <p className="mt-2 text-[11px] leading-relaxed text-text-subtle">
+                          <p className="mt-2 text-xs leading-relaxed text-text-subtle">
                             {item.reason}
                           </p>
                         </div>
 
                         <div className="shrink-0">
                           {denied ? (
-                            <span className="inline-flex items-center gap-1 rounded bg-red-500/10 px-2 py-1 text-[10px] font-semibold text-red-400">
+                            <span className="inline-flex items-center gap-1 rounded bg-red-500/10 px-2 py-1 text-xs font-semibold text-red-400">
                               <XCircle size={11} />
                               Denied
                             </span>
                           ) : review ? (
-                            <span className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-2 py-1 text-[10px] font-semibold text-amber-400">
+                            <span className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-2 py-1 text-xs font-semibold text-amber-400">
                               Review
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-1 text-[10px] font-semibold text-emerald-400">
+                            <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-1 text-xs font-semibold text-emerald-400">
                               <CheckCircle2 size={11} />
                               Allowed
                             </span>
@@ -266,10 +265,10 @@ export default function Example() {
                   />
 
                   <div>
-                    <p className="text-xs font-semibold text-red-400">
+                    <p className="text-sm font-semibold text-red-400">
                       2 policy violations
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-text-muted">
+                    <p className="mt-1 text-sm leading-relaxed text-text-muted">
                       The candidate introduces two denied network
                       capabilities. The release does not satisfy the
                       configured policy.
@@ -280,7 +279,7 @@ export default function Example() {
             </div>
 
             {/* Terminal Footer */}
-            <div className="flex items-center justify-between border-t border-hairline bg-card/40 px-4 py-2.5 font-mono-code text-[11px]">
+            <div className="flex items-center justify-between border-t border-hairline bg-card/40 px-4 py-2.5 font-mono-code text-xs">
               <span className="text-text-subtle">
                 Policy evaluation
               </span>
@@ -304,7 +303,7 @@ export default function Example() {
                   Release rejected
                 </h3>
 
-                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-text-muted">
+                <p className="mt-1 max-w-2xl text-base leading-relaxed text-text-muted">
                   The candidate adds network capabilities that violate
                   the active policy. CI can use this result to stop the
                   release before deployment.
@@ -313,7 +312,7 @@ export default function Example() {
             </div>
 
             <div className="shrink-0 rounded-lg border border-red-500/30 bg-red-500/[0.06] px-5 py-2.5 text-center">
-              <span className="font-mono-code text-[10px] font-semibold uppercase text-red-400/80">
+              <span className="font-mono-code text-xs font-semibold uppercase text-red-400/80">
                 Policy result
               </span>
               <p className="font-mono-code text-lg font-bold tracking-wider text-red-400">
@@ -327,7 +326,7 @@ export default function Example() {
         <div className="mt-6 flex items-start gap-3 rounded-lg border border-hairline bg-card/30 p-4">
           <Eye size={16} className="mt-0.5 shrink-0 text-primary-light" />
 
-          <p className="text-xs leading-relaxed text-text-muted">
+          <p className="text-sm leading-relaxed text-text-muted">
             <span className="font-semibold text-text">
               Why reachability matters:
             </span>{' '}

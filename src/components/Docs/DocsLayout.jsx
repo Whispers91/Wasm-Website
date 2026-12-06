@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { CodeXml, List, X, ChevronRight } from 'lucide-react'
-import { FaSquareGithub } from 'react-icons/fa6'
+import { RxGithubLogo } from 'react-icons/rx'
 import SiteNavigation from '../Sidebar/SiteNavigation'
 
 
@@ -90,7 +90,7 @@ export default function DocsLayout() {
               aria-label="GitHub repository"
               className="text-text-muted transition-colors hover:text-primary-light"
             >
-              <FaSquareGithub size={24} />
+              <RxGithubLogo size={24} />
             </a>
           </div>
         </div>
